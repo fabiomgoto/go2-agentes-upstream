@@ -74,7 +74,9 @@ Demandas ─► 1. Triagem ─► 2. Priorização ─► 3. Business case ─�
 
 - 0.5: agente de Calibração, que compara o benefício realizado com o previsto.
 
-Dados fictícios, para demonstração. Licença MIT: use e adapte à vontade. Sugestões nas issues.
+Projeto pessoal e independente, construído do zero com dados fictícios. Não usa informações, documentos ou sistemas de nenhuma empresa em que o autor tenha trabalhado. Construído com apoio de agentes de IA (Claude), como o próprio tema propõe.
+
+Licença MIT: use e adapte à vontade. Sugestões nas issues.
 
 ---
 
