@@ -5,7 +5,7 @@ CENARIOS = {"conservador": 0.6, "base": 1.0, "otimista": 1.3}
 def fluxo(d, politica, fator):
     """Fluxo mensal: custo no mês 0, benefício a partir do fim da implantação."""
     h = politica["retorno"]["horizonte_meses"]
-    f = [-float(d["custo"])] + [0.0] * h
+    f = [-float(d.get("custo", 0))] + [0.0] * h
     for m in range(d.get("meses_implantacao", 0) + 1, h + 1):
         f[m] = d.get("beneficio_mensal", 0) * fator
     return f
@@ -41,7 +41,7 @@ def enquadrar_alcada(d, fin, politica):
     for nome, a in politica["alcadas"].items():
         if "custo_max" not in a:
             return nome, a["descricao"]
-        if d["custo"] <= a["custo_max"] and d["risco"] in a["riscos_permitidos"]:
+        if d.get("custo", float("inf")) <= a["custo_max"] and d.get("risco", "alto") in a["riscos_permitidos"]:
             return nome, a["descricao"]
     return "C", politica["alcadas"]["C"]["descricao"]
 

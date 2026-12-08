@@ -1,6 +1,6 @@
 ---
 name: agente-triagem
-version: 0.3
+version: 0.4
 etapa: 1 de 3 (upstream)
 descricao: Recebe ideias e demandas de várias fontes, agrupa duplicadas, enriquece com dados e verifica os critérios de entrada da política.
 le: [politica/politica.yaml]
@@ -16,11 +16,11 @@ Transformar um volume grande e disperso de pedidos em um conjunto limpo de **opo
 > Analogia: é a triagem do pronto-socorro. Não trata ninguém; organiza a fila para que cada caso chegue ao lugar certo com a ficha preenchida.
 
 ## Skills
-- [ler-politica](../skills/ler-politica/SKILL.md)
-- [criterios-de-entrada](../skills/criterios-de-entrada/SKILL.md)
-- [devolutiva](../skills/devolutiva/SKILL.md)
-- [agrupar-duplicadas](../skills/agrupar-duplicadas/SKILL.md)
-- [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
+- [ler-politica](../.claude/skills/ler-politica/SKILL.md)
+- [criterios-de-entrada](../.claude/skills/criterios-de-entrada/SKILL.md)
+- [devolutiva](../.claude/skills/devolutiva/SKILL.md)
+- [agrupar-duplicadas](../.claude/skills/agrupar-duplicadas/SKILL.md)
+- [trilha-de-auditoria](../.claude/skills/trilha-de-auditoria/SKILL.md)
 
 ## Entradas
 - Pedidos das áreas (formulário, e-mail, backlog).

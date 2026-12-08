@@ -1,0 +1,6 @@
+{
+  "name": "go2-agentes-upstream",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt && pytest -q && python -m upstream.run",
+  "customizations": {"codespaces": {"openFiles": ["README.md", "exemplos/saida/relatorio.md"]}}
+}

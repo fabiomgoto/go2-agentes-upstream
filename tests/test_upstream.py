@@ -130,3 +130,55 @@ def test_saidas_v03_geradas(tmp_path):
     assert (tmp_path / "devolutivas.md").read_text(encoding="utf-8").count("D05") >= 1
     linhas = (tmp_path / "premissas.csv").read_text(encoding="utf-8").strip().splitlines()
     assert linhas[0].startswith("demanda,premissa") and len(linhas) == 1 + 9
+
+# v0.4 · CLI e validação usadas pelos agentes
+import json
+from upstream import cli
+
+def test_validar_exemplo_sem_erros():
+    assert cli.validar(DEM, P) == []
+
+def test_validar_aponta_formato_errado():
+    ruins = [{"id": "A", "valor": "enorme", "custo": -1, "objetivos": {"OE9": "alta"}}, {"id": "A"}]
+    erros = cli.validar(ruins, P)
+    assert any("valor 'enorme'" in e for e in erros)
+    assert any("custo deve ser" in e for e in erros)
+    assert any("OE9" in e for e in erros)
+    assert any("id repetido" in e for e in erros)
+
+def test_cli_priorizacao_devolve_json(capsys):
+    assert cli.main(["priorizacao", "exemplos/demandas.yaml"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["ranking"][0]["id"] == "D01" and out["sensibilidade"]["estavel"] is False
+
+def test_cli_business_case_devolve_status(capsys):
+    cli.main(["business-case", "exemplos/demandas.yaml"])
+    out = json.loads(capsys.readouterr().out)
+    st = {c["id"]: c["status"] for c in out["business_cases"]}
+    assert st == {"D01": "pronto para decisão", "D03": "pronto para decisão", "D06": "aguardando premissas"}
+
+def test_cli_recusa_arquivo_invalido(tmp_path, capsys):
+    f = tmp_path / "d.yaml"
+    f.write_text("demandas:\n  - {id: X, valor: enorme}\n", encoding="utf-8")
+    assert cli.main(["triagem", str(f)]) == 1
+
+def test_subagentes_e_skills_tem_cabecalho():
+    import glob, re
+    for arq in glob.glob(".claude/agents/*.md") + glob.glob(".claude/skills/*/SKILL.md"):
+        cab = open(arq, encoding="utf-8").read().split("---")[1]
+        assert re.search(r"^name: \S+", cab, re.M) and re.search(r"^description: .+", cab, re.M), arq
+
+def test_pedidos_em_texto_seguem_regras(capsys):
+    assert cli.main(["triagem", "exemplos/pedidos-em-texto.yaml"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["prontas"] == ["P01"] and {d["id"] for d in out["devolvidas"]} == {"P02", "P03"}
+
+def test_sem_estimativa_fica_fora_do_ranking(capsys):
+    cli.main(["priorizacao", "exemplos/pedidos-em-texto.yaml"])
+    out = json.loads(capsys.readouterr().out)
+    assert out["ranking"] == [] and out["sem_estimativa"] == [{"id": "P01", "faltando": ["valor", "esforco"]}]
+
+def test_premissa_critica_ausente_bloqueia():
+    bc = business_case.montar({"id": "Z", "titulo": "z", "valor": "alto", "esforco": "baixo", "beneficio_mensal": 1000,
+                               "origens": {"beneficio_mensal": "x"}}, P, T())
+    assert bc["status"] == "aguardando premissas" and bc["bloqueio"] == ["custo"]

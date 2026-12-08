@@ -1,6 +1,6 @@
 ---
 name: agente-priorizacao
-version: 0.2
+version: 0.4
 etapa: 2 de 3 (upstream)
 descricao: Cruza cada oportunidade com os objetivos estratégicos e critérios da política, estima valor e esforço em faixas e propõe uma ordem com justificativa.
 le: [politica/politica.yaml, saída do agente-triagem]
@@ -16,10 +16,10 @@ Propor **o que vale a pena aprofundar primeiro**, com justificativa rastreável,
 > Analogia: é o navegador do carro. Sugere a rota com base no mapa (a política); quem dirige decide se segue.
 
 ## Skills
-- [ler-politica](../skills/ler-politica/SKILL.md)
-- [pontuar-oportunidade](../skills/pontuar-oportunidade/SKILL.md)
-- [teste-de-sensibilidade](../skills/teste-de-sensibilidade/SKILL.md)
-- [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
+- [ler-politica](../.claude/skills/ler-politica/SKILL.md)
+- [pontuar-oportunidade](../.claude/skills/pontuar-oportunidade/SKILL.md)
+- [teste-de-sensibilidade](../.claude/skills/teste-de-sensibilidade/SKILL.md)
+- [trilha-de-auditoria](../.claude/skills/trilha-de-auditoria/SKILL.md)
 
 ## Entradas
 - Oportunidades prontas da triagem.

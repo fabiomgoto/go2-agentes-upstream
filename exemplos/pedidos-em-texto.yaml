@@ -1,0 +1,24 @@
+# Saída de exemplo do agente de Triagem a partir de exemplos/pedidos-em-texto.md.
+# Gerada seguindo .claude/agents/triagem.md: só o que o texto diz; o resto fica de fora.
+demandas:
+  - id: P01
+    titulo: "Régua de cobrança automática por WhatsApp"
+    problema: "Cerca de 30% dos boletos vencidos só são cobrados após 10 dias, porque a régua é manual"
+    solicitante: "Gerência de Cobrança"
+    evidencia: "Percentual informado pela área no pedido"
+    objetivos: {OE1: media, OE2: media}
+    custo: 250000
+    meses_implantacao: 3
+    origens:
+      custo: "Estimativa do time, citada no pedido"
+      meses_implantacao: "Estimativa do time, citada no pedido"
+      objetivos: "OE1 e OE2 citados no pedido; intensidade media por convenção, a confirmar"
+  - id: P02
+    titulo: "Atendimento humano por chat no app"
+    problema: "Clientes não conseguem falar com um atendente no app"
+    solicitante: "Ouvidoria"
+    evidencia: "1.200 reclamações no último trimestre (relatório da Ouvidoria)"
+  - id: P03
+    titulo: "Novo dashboard de vendas"
+    problema: "Diretoria Comercial pede um novo dashboard de vendas"
+    solicitante: "Diretoria Comercial"

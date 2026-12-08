@@ -1,11 +1,39 @@
-# Agentes de IA no upstream · v0.3
+# Agentes de IA no upstream · v0.4
 
 [![testes](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml/badge.svg)](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml)
+[![Abrir no Codespaces](https://img.shields.io/badge/abrir_no-Codespaces-24292f?logo=github)](https://codespaces.new/fabiomgoto/go2-agentes-upstream)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-**Do discovery à decisão de investimento.** Três agentes e uma política que preparam a decisão de portfólio, sem tirar a decisão das pessoas. Cada regra é uma skill com código e teste automatizado.
+**Do discovery à decisão de investimento.** Três agentes de IA preparam a decisão de portfólio a partir de uma política escrita pelo comitê, sem tirar a decisão das pessoas.
 
 > O agente aplica a política. O comitê decide o que exige julgamento.
 > Como no crédito: o motor aplica a política; o comitê a define e julga as exceções.
+
+**Como está montado:** o modelo de linguagem cuida do que é linguagem (ler pedidos em texto livre, redigir devolutivas e one-pagers). As regras da política ficam em código Python testado (pontuação, sensibilidade, VPL, alçada, premissas). Assim o agente não "inventa" a conta, e cada regra tem teste.
+
+## Comece em 2 minutos
+
+**1. Só ver o resultado:** abra o [relatório do caso fictício](exemplos/saida/relatorio.md).
+
+**2. Rodar no navegador, sem instalar nada:** clique em **Abrir no Codespaces** (acima). O ambiente instala tudo, roda os testes e abre o relatório.
+
+**3. Rodar na sua máquina** (Python 3.10 ou superior):
+
+```bash
+git clone https://github.com/fabiomgoto/go2-agentes-upstream
+cd go2-agentes-upstream
+pip install -r requirements.txt     # no Windows, se precisar: py -m pip install -r requirements.txt
+pytest -q                           # roda os testes
+python -m upstream.run              # gera exemplos/saida/relatorio.md
+```
+
+**4. Rodar os agentes de IA com o [Claude Code](https://claude.com/claude-code):** abra o Claude Code na pasta do projeto e digite:
+
+```
+/upstream exemplos/pedidos-em-texto.md
+```
+
+O agente de Triagem lê três pedidos em texto livre, converte em demandas sem inventar números, valida o formato e roda as regras. Os agentes de Priorização e Business case seguem, e você recebe um resumo executivo. Os agentes ficam em `.claude/agents/`, as skills em `.claude/skills/`, e as regras gerais em `CLAUDE.md`. Para usar outra ferramenta (Copilot, Cursor, outro modelo), aproveite as instruções dos agentes e a linha de comando `python -m upstream.cli`.
 
 ## Veja funcionando
 
@@ -27,21 +55,12 @@ Demandas ─► 1. Triagem ─► 2. Priorização ─► 3. Business case ─�
 | Pasta | Conteúdo |
 |---|---|
 | [politica/](politica/) | Política em texto e em YAML. Escrita pelo comitê; os agentes só leem. |
-| [agentes/](agentes/) | Os três agentes: missão, limites, quando chamar uma pessoa, como medir. |
-| [skills/](skills/) | 11 skills, cada uma com instruções, código e testes. |
-| [upstream/](upstream/) | Código Python das skills. |
-| [tests/](tests/) | 22 testes automatizados, rodados a cada mudança. |
-| [exemplos/](exemplos/) | Caso fictício de ponta a ponta e o relatório gerado. |
-
-## Rodar na sua máquina
-
-```bash
-pip install -r requirements.txt
-pytest -q                       # roda os testes
-python -m upstream.run          # gera exemplos/saida/relatorio.md
-```
-
-Para usar com os seus dados, edite `politica/politica.yaml` e `exemplos/demandas.yaml`.
+| [agentes/](agentes/) | Especificação dos três agentes: missão, limites, quando chamar uma pessoa, como medir. |
+| [.claude/agents/](.claude/agents/) | Os três agentes executáveis no Claude Code. |
+| [.claude/skills/](.claude/skills/) | 11 skills, cada uma com instruções, código e testes. |
+| [upstream/](upstream/) | Código Python das regras e a linha de comando usada pelos agentes (`python -m upstream.cli`). |
+| [tests/](tests/) | 31 testes automatizados, rodados a cada mudança. |
+| [exemplos/](exemplos/) | Caso fictício, pedidos em texto livre e o relatório gerado. |
 
 ## Princípios
 
@@ -53,9 +72,9 @@ Para usar com os seus dados, edite `politica/politica.yaml` e `exemplos/demandas
 
 ## Próximas versões
 
-- 0.4: agente de Calibração, que compara o benefício realizado com o previsto.
+- 0.5: agente de Calibração, que compara o benefício realizado com o previsto.
 
-Dados fictícios, para demonstração. Sugestões nas issues.
+Dados fictícios, para demonstração. Licença MIT: use e adapte à vontade. Sugestões nas issues.
 
 ---
 

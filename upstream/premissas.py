@@ -7,11 +7,12 @@ def registrar(d, politica):
     dono = d.get("patrocinador") or d.get("solicitante") or "a definir"
     out = []
     for campo in cfg["criticas"] + cfg["outras"]:
-        if campo not in d:
+        critica = campo in cfg["criticas"]
+        if campo not in d and not critica:
             continue
-        origem = origens.get(campo)
-        out.append({"demanda": d["id"], "premissa": campo, "valor": d[campo],
-                    "critica": campo in cfg["criticas"],
+        origem = origens.get(campo) if campo in d else None
+        out.append({"demanda": d["id"], "premissa": campo, "valor": d.get(campo, "ausente"),
+                    "critica": critica,
                     "origem": origem or "a confirmar",
                     "confianca": "media" if origem else "baixa",
                     "dono": dono,

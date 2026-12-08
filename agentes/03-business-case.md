@@ -1,6 +1,6 @@
 ---
 name: agente-business-case
-version: 0.3
+version: 0.4
 etapa: 3 de 3 (upstream)
 descricao: Monta o business case das oportunidades priorizadas, com premissas à vista, critério de parada e enquadramento na alçada, para decisão humana.
 le: [politica/politica.yaml, saída do agente-priorizacao]
@@ -16,12 +16,12 @@ Entregar a quem decide um business case **auditável**: cada número com origem,
 > Analogia: é o relatório de avaliação de um imóvel. Mostra o valor, mas também de onde veio cada comparação, para que o comprador questione a premissa, não a conta.
 
 ## Skills
-- [ler-politica](../skills/ler-politica/SKILL.md)
-- [modelo-financeiro](../skills/modelo-financeiro/SKILL.md)
-- [enquadrar-alcada](../skills/enquadrar-alcada/SKILL.md)
-- [criterio-de-parada](../skills/criterio-de-parada/SKILL.md)
-- [registro-de-premissas](../skills/registro-de-premissas/SKILL.md)
-- [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
+- [ler-politica](../.claude/skills/ler-politica/SKILL.md)
+- [modelo-financeiro](../.claude/skills/modelo-financeiro/SKILL.md)
+- [enquadrar-alcada](../.claude/skills/enquadrar-alcada/SKILL.md)
+- [criterio-de-parada](../.claude/skills/criterio-de-parada/SKILL.md)
+- [registro-de-premissas](../.claude/skills/registro-de-premissas/SKILL.md)
+- [trilha-de-auditoria](../.claude/skills/trilha-de-auditoria/SKILL.md)
 
 ## Entradas
 - Oportunidade priorizada (com faixas de valor e esforço).
