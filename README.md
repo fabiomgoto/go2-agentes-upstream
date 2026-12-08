@@ -33,7 +33,7 @@ python -m upstream.run              # gera exemplos/saida/relatorio.md
 /upstream exemplos/pedidos-em-texto.md
 ```
 
-O agente de Triagem lê três pedidos em texto livre, converte em demandas sem inventar números, valida o formato e roda as regras. Os agentes de Priorização e Business case seguem, e você recebe um resumo executivo. Os agentes ficam em `.claude/agents/`, as skills em `.claude/skills/`, e as regras gerais em `CLAUDE.md`. Para usar outra ferramenta (Copilot, Cursor, outro modelo), aproveite as instruções dos agentes e a linha de comando `python -m upstream.cli`.
+O agente de Triagem lê três pedidos em texto livre, converte em demandas sem inventar números, valida o formato e roda as regras. No teste real, ele devolveu os três: a cobrança cita "30% dos boletos" sem dizer a fonte, a Ouvidoria não indica objetivo, e o dashboard da diretoria descreve a solução, não o problema. A [conversão](exemplos/pedidos-em-texto.yaml) e o [relatório](exemplos/saida-agentes/relatorio.md) desse teste estão no repositório. Os agentes de Priorização e Business case seguem, e você recebe um resumo executivo. Os agentes ficam em `.claude/agents/`, as skills em `.claude/skills/`, e as regras gerais em `CLAUDE.md`. Para usar outra ferramenta (Copilot, Cursor, outro modelo), aproveite as instruções dos agentes e a linha de comando `python -m upstream.cli`.
 
 ## Veja funcionando
 

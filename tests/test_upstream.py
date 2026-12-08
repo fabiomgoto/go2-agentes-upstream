@@ -171,12 +171,14 @@ def test_subagentes_e_skills_tem_cabecalho():
 def test_pedidos_em_texto_seguem_regras(capsys):
     assert cli.main(["triagem", "exemplos/pedidos-em-texto.yaml"]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["prontas"] == ["P01"] and {d["id"] for d in out["devolvidas"]} == {"P02", "P03"}
+    assert out["prontas"] == [] and {d["id"] for d in out["devolvidas"]} == {"T01", "T02", "T03"}
+    falta = {d["id"]: d["corpo"].split("Falta: ")[1].split(".")[0] for d in out["devolvidas"]}
+    assert falta == {"T01": "Evidência", "T02": "Objetivos", "T03": "Problema, Evidência, Objetivos"}
 
-def test_sem_estimativa_fica_fora_do_ranking(capsys):
-    cli.main(["priorizacao", "exemplos/pedidos-em-texto.yaml"])
-    out = json.loads(capsys.readouterr().out)
-    assert out["ranking"] == [] and out["sem_estimativa"] == [{"id": "P01", "faltando": ["valor", "esforco"]}]
+def test_sem_estimativa_fica_fora_do_ranking():
+    d = {"id": "S1", "titulo": "t", "problema": "p", "solicitante": "s", "evidencia": "e", "objetivos": {"OE1": "alta"}}
+    r = priorizacao.priorizar([d], P, T())
+    assert r["ranking"] == [] and r["sem_estimativa"] == [{"id": "S1", "faltando": ["valor", "esforco"]}]
 
 def test_premissa_critica_ausente_bloqueia():
     bc = business_case.montar({"id": "Z", "titulo": "z", "valor": "alto", "esforco": "baixo", "beneficio_mensal": 1000,

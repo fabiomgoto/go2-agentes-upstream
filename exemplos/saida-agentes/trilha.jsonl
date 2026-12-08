@@ -1,0 +1,3 @@
+{"quando": "2026-12-08T01:46:27", "agente": "triagem", "demanda": "T01", "acao": "devolvida", "motivo": "faltam campos", "dados": {"faltando": ["evidencia"]}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:27", "agente": "triagem", "demanda": "T02", "acao": "devolvida", "motivo": "faltam campos", "dados": {"faltando": ["objetivos"]}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:27", "agente": "triagem", "demanda": "T03", "acao": "devolvida", "motivo": "faltam campos", "dados": {"faltando": ["problema", "evidencia", "objetivos"]}, "politica": "0.3-exemplo"}

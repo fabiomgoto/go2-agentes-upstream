@@ -1,0 +1,33 @@
+# Conversão dos pedidos em texto livre de exemplos/pedidos-em-texto.md (agente de Triagem).
+# Só o que o texto diz. Campos ausentes ficam fora e viram pendência na triagem.
+demandas:
+  - id: T01
+    titulo: "Automatizar a régua de cobrança com lembretes por WhatsApp"
+    problema: "Cerca de 30% dos boletos vencidos só são cobrados depois de 10 dias, porque a régua de cobrança é manual"
+    solicitante: "Gerência de Cobrança"
+    # evidencia: ausente. O pedido cita "cerca de 30%", mas não diz de onde vem o dado
+    #   (a política pede o dado com a fonte). Pendência: fonte do número.
+    objetivos: {OE1: media, OE2: media}
+    custo: 250000
+    meses_implantacao: 3
+    # valor, esforco, risco, beneficio_mensal, patrocinador: não informados no pedido.
+    origens:
+      problema: "Percentual de 30% e prazo de 10 dias citados pelo solicitante, sem fonte informada"
+      objetivos: "OE1 e OE2 citados no pedido (OE1 associado pelo solicitante a 'reduzir inadimplência'; confirmar se cabe em 'Crescer receita digital'). Intensidade 'media' é convenção, a confirmar"
+      custo: "Estimativa do time, citada no pedido ('uns R$ 250 mil')"
+      meses_implantacao: "Estimativa do time, citada no pedido ('em 3 meses')"
+  - id: T02
+    titulo: "Chat com atendimento humano dentro do app"
+    problema: "Clientes não conseguem falar com um atendente no app"
+    solicitante: "Ouvidoria"
+    evidencia: "1.200 reclamações no último trimestre (relatório da Ouvidoria)"
+    # objetivos: ausente. O pedido não cita objetivo estratégico. Pendência.
+    # valor, esforco, risco, custo, beneficio_mensal, meses_implantacao, patrocinador: não informados.
+    origens:
+      evidencia: "Relatório da Ouvidoria, citado no pedido"
+  - id: T03
+    titulo: "Novo dashboard de vendas"
+    solicitante: "Diretoria Comercial"
+    # problema: ausente. O pedido descreve a solução (dashboard), não o problema.
+    # evidencia: ausente. objetivos: ausente.
+    # O pedido diz "É prioridade da diretoria": registrado aqui, não vira pontuação.

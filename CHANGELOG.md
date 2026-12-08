@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1 · 07/12/2026
+- Teste real dos agentes no Claude Code com os pedidos em texto: a conversão do subagente de Triagem virou o gabarito dos testes. Mais rigoroso que o gabarito anterior: número sem fonte não conta como evidência.
+
 ## 0.4 · 07/12/2026
 - **Agentes executáveis no Claude Code:** `.claude/agents/` (triagem, priorizacao, business-case), comando `/upstream` e `CLAUDE.md` com as regras gerais.
 - Skills movidas para `.claude/skills/`, onde o Claude Code as reconhece.
