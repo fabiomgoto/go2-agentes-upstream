@@ -12,6 +12,10 @@ demandas:
     custo: 600000
     beneficio_mensal: 60000
     meses_implantacao: 4
+    patrocinador: "Diretora de Varejo Digital"
+    origens:
+      custo: "Estimativa do time de engenharia"
+      beneficio_mensal: "Funil do app: contas recuperadas x margem média"
   - id: D02
     titulo: "Abertura de conta pelo aplicativo sem papel"
     problema: "Clientes desistem no envio de documentos na abertura"
@@ -36,6 +40,11 @@ demandas:
     custo: 90000
     beneficio_mensal: 22000
     meses_implantacao: 2
+    patrocinador: "Gerente de Operações"
+    origens:
+      custo: "Proposta de fornecedor"
+      beneficio_mensal: "Custo mensal de 4 analistas"
+      meses_implantacao: "Proposta de fornecedor"
   - id: D04
     titulo: "Adequação a nova norma de prevenção a fraudes"
     problema: "Norma do regulador com prazo em 2027"
@@ -72,3 +81,6 @@ demandas:
     custo: 1200000
     beneficio_mensal: 110000
     meses_implantacao: 5
+    patrocinador: "Diretor de Crédito"
+    origens:
+      custo: "Estimativa do time de engenharia"

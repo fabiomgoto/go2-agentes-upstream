@@ -1,4 +1,4 @@
-# Agentes de IA no upstream · v0.2
+# Agentes de IA no upstream · v0.3
 
 [![testes](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml/badge.svg)](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml)
 
@@ -11,9 +11,9 @@
 
 Seis demandas fictícias do "Banco Exemplo" passam pelo fluxo e geram este [relatório](exemplos/saida/relatorio.md):
 
-- **Triagem:** junta dois pedidos sobre o mesmo problema, devolve um pedido sem evidência e separa a demanda regulatória.
+- **Triagem:** junta dois pedidos sobre o mesmo problema, separa a demanda regulatória e devolve o pedido sem evidência com uma [mensagem pronta](exemplos/saida/devolutivas.md) dizendo o que falta.
 - **Priorização:** propõe o ranking e mostra que o 1º lugar muda se os pesos variarem 20%. É um empate técnico, e o agente leva a decisão a uma pessoa em vez de escolher.
-- **Business case:** VPL e payback em três cenários, e a alçada de cada decisão (A, B ou C).
+- **Business case:** VPL e payback em três cenários, a alçada de cada decisão (A, B ou C) e o [registro de premissas](exemplos/saida/premissas.csv). O crédito pré-aprovado fica **aguardando premissas**: o benefício não tem origem, então não vai a decisão nenhuma.
 
 ## Fluxo
 
@@ -28,9 +28,9 @@ Demandas ─► 1. Triagem ─► 2. Priorização ─► 3. Business case ─�
 |---|---|
 | [politica/](politica/) | Política em texto e em YAML. Escrita pelo comitê; os agentes só leem. |
 | [agentes/](agentes/) | Os três agentes: missão, limites, quando chamar uma pessoa, como medir. |
-| [skills/](skills/) | 9 skills, cada uma com instruções, código e testes. |
+| [skills/](skills/) | 11 skills, cada uma com instruções, código e testes. |
 | [upstream/](upstream/) | Código Python das skills. |
-| [tests/](tests/) | 15 testes automatizados, rodados a cada mudança. |
+| [tests/](tests/) | 22 testes automatizados, rodados a cada mudança. |
 | [exemplos/](exemplos/) | Caso fictício de ponta a ponta e o relatório gerado. |
 
 ## Rodar na sua máquina
@@ -53,7 +53,6 @@ Para usar com os seus dados, edite `politica/politica.yaml` e `exemplos/demandas
 
 ## Próximas versões
 
-- 0.3: modelo de devolutiva e registro de premissas com dono.
 - 0.4: agente de Calibração, que compara o benefício realizado com o previsto.
 
 Dados fictícios, para demonstração. Sugestões nas issues.

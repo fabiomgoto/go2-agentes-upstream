@@ -1,0 +1,10 @@
+demanda,premissa,valor,critica,origem,confianca,dono,status
+D01,custo,600000,True,Estimativa do time de engenharia,media,Diretora de Varejo Digital,com origem
+D01,beneficio_mensal,60000,True,Funil do app: contas recuperadas x margem média,media,Diretora de Varejo Digital,com origem
+D01,meses_implantacao,4,False,a confirmar,baixa,Diretora de Varejo Digital,a confirmar
+D03,custo,90000,True,Proposta de fornecedor,media,Gerente de Operações,com origem
+D03,beneficio_mensal,22000,True,Custo mensal de 4 analistas,media,Gerente de Operações,com origem
+D03,meses_implantacao,2,False,Proposta de fornecedor,media,Gerente de Operações,com origem
+D06,custo,1200000,True,Estimativa do time de engenharia,media,Diretor de Crédito,com origem
+D06,beneficio_mensal,110000,True,a confirmar,baixa,Diretor de Crédito,a confirmar
+D06,meses_implantacao,5,False,a confirmar,baixa,Diretor de Crédito,a confirmar

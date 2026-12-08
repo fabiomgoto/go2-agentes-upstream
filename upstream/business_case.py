@@ -1,3 +1,5 @@
+from upstream import premissas as prem
+
 CENARIOS = {"conservador": 0.6, "base": 1.0, "otimista": 1.3}
 
 def fluxo(d, politica, fator):
@@ -53,9 +55,14 @@ def criterio_parada(d, politica):
 def montar(d, politica, trilha):
     fin = modelo_financeiro(d, politica)
     alc, motivo = enquadrar_alcada(d, fin, politica)
+    ps = prem.registrar(d, politica)
+    bloqueio = prem.pendentes_criticas(ps)
+    status = "aguardando premissas" if bloqueio else "pronto para decisão"
     bc = {"id": d["id"], "titulo": d["titulo"], "financeiro": fin, "alcada": alc,
           "motivo_alcada": motivo, "parada": criterio_parada(d, politica),
-          "premissas": [{"premissa": "Benefício mensal", "valor": d.get("beneficio_mensal"),
-                         "origem": d.get("evidencia", "a confirmar"), "status": "a confirmar"}]}
+          "premissas": ps, "status": status, "bloqueio": bloqueio,
+          "patrocinador": d.get("patrocinador", "a nomear")}
     trilha.registrar("business_case", d["id"], f"alcada {alc}", motivo, {"vpl_base": fin["base"]["vpl"]})
+    trilha.registrar("business_case", d["id"], status,
+                     "premissas críticas sem origem: " + ", ".join(bloqueio) if bloqueio else "todas as premissas críticas com origem")
     return bc

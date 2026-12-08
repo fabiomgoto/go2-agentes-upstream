@@ -88,3 +88,45 @@ def test_fluxo_completo_gera_relatorio_e_trilha(tmp_path):
     assert (tmp_path / "relatorio.md").exists()
     linhas = (tmp_path / "trilha.jsonl").read_text(encoding="utf-8").strip().splitlines()
     assert len(linhas) >= 10
+
+# v0.3 · Devolutiva
+from upstream import devolutiva, premissas as prem
+
+def test_devolutiva_diz_o_que_falta_e_como_preencher():
+    d05 = triagem.triar(DEM, P, T())["devolvidas"][0]
+    m = devolutiva.escrever(d05, P)
+    assert "D05" in m["assunto"]
+    assert "Falta: Evidência." in m["corpo"] and "com a fonte" in m["corpo"]
+    assert m["corpo"].startswith("Olá, Marketing.")
+
+def test_devolutiva_sem_solicitante_nao_quebra():
+    m = devolutiva.escrever({"id": "X", "titulo": "Y", "pendencias": ["solicitante"]}, P)
+    assert "Solicitante:" in m["corpo"]
+
+# v0.3 · Premissas
+def _d(i): return next(d for d in DEM if d["id"] == i)
+
+def test_premissa_sem_origem_fica_a_confirmar_com_dono():
+    ps = prem.registrar(_d("D06"), P)
+    ben = next(p for p in ps if p["premissa"] == "beneficio_mensal")
+    assert ben["status"] == "a confirmar" and ben["confianca"] == "baixa"
+    assert ben["dono"] == "Diretor de Crédito"
+
+def test_premissa_critica_pendente_bloqueia_decisao():
+    bc = business_case.montar(_d("D06"), P, T())
+    assert bc["status"] == "aguardando premissas" and bc["bloqueio"] == ["beneficio_mensal"]
+
+def test_premissa_nao_critica_pendente_nao_bloqueia():
+    bc = business_case.montar(_d("D01"), P, T())
+    assert bc["status"] == "pronto para decisão"
+    assert any(p["premissa"] == "meses_implantacao" and p["status"] == "a confirmar" for p in bc["premissas"])
+
+def test_todas_com_origem_fica_pronto():
+    assert business_case.montar(_d("D03"), P, T())["status"] == "pronto para decisão"
+
+def test_saidas_v03_geradas(tmp_path):
+    r = executar(saida=str(tmp_path))
+    assert len(r["devolutivas"]) == 1
+    assert (tmp_path / "devolutivas.md").read_text(encoding="utf-8").count("D05") >= 1
+    linhas = (tmp_path / "premissas.csv").read_text(encoding="utf-8").strip().splitlines()
+    assert linhas[0].startswith("demanda,premissa") and len(linhas) == 1 + 9

@@ -1,6 +1,6 @@
 ---
 name: agente-triagem
-version: 0.2
+version: 0.3
 etapa: 1 de 3 (upstream)
 descricao: Recebe ideias e demandas de várias fontes, agrupa duplicadas, enriquece com dados e verifica os critérios de entrada da política.
 le: [politica/politica.yaml]
@@ -18,6 +18,7 @@ Transformar um volume grande e disperso de pedidos em um conjunto limpo de **opo
 ## Skills
 - [ler-politica](../skills/ler-politica/SKILL.md)
 - [criterios-de-entrada](../skills/criterios-de-entrada/SKILL.md)
+- [devolutiva](../skills/devolutiva/SKILL.md)
 - [agrupar-duplicadas](../skills/agrupar-duplicadas/SKILL.md)
 - [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
 
