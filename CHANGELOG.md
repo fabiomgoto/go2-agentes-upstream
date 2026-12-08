@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.2 · 08/12/2026
+- Novo nome: Agentes de decisão de portfólio (repositório go2-portfolio-decision-agents; o endereço antigo redireciona).
+
 ## 0.4.1 · 07/12/2026
 - Teste real dos agentes no Claude Code com os pedidos em texto: a conversão do subagente de Triagem virou o gabarito dos testes. Mais rigoroso que o gabarito anterior: número sem fonte não conta como evidência.
 

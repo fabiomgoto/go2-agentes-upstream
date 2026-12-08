@@ -1,4 +1,4 @@
-# Agentes do upstream
+# Agentes de decisão de portfólio
 
 Projeto de referência: três agentes de IA (triagem, priorização, business case) que preparam decisões de portfólio a partir de uma política escrita pelo comitê.
 

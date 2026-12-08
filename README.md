@@ -1,10 +1,12 @@
-# Agentes de IA no upstream · v0.4
+# Agentes de decisão de portfólio · v0.4
 
-[![testes](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml/badge.svg)](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml)
-[![Abrir no Codespaces](https://img.shields.io/badge/abrir_no-Codespaces-24292f?logo=github)](https://codespaces.new/fabiomgoto/go2-agentes-upstream)
+*Portfolio Decision Agents*
+
+[![testes](https://github.com/fabiomgoto/go2-portfolio-decision-agents/actions/workflows/testes.yml/badge.svg)](https://github.com/fabiomgoto/go2-portfolio-decision-agents/actions/workflows/testes.yml)
+[![Abrir no Codespaces](https://img.shields.io/badge/abrir_no-Codespaces-24292f?logo=github)](https://codespaces.new/fabiomgoto/go2-portfolio-decision-agents)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-**Do discovery à decisão de investimento.** Três agentes de IA preparam a decisão de portfólio a partir de uma política escrita pelo comitê, sem tirar a decisão das pessoas.
+**Da demanda à alocação de capital.** Três agentes de IA atuam no upstream e preparam a decisão de portfólio a partir de uma política escrita pelo comitê, sem tirar a decisão das pessoas.
 
 > O agente aplica a política. O comitê decide o que exige julgamento.
 > Como no crédito: o motor aplica a política; o comitê a define e julga as exceções.
@@ -20,8 +22,8 @@
 **3. Rodar na sua máquina** (Python 3.10 ou superior):
 
 ```bash
-git clone https://github.com/fabiomgoto/go2-agentes-upstream
-cd go2-agentes-upstream
+git clone https://github.com/fabiomgoto/go2-portfolio-decision-agents
+cd go2-portfolio-decision-agents
 pip install -r requirements.txt     # no Windows, se precisar: py -m pip install -r requirements.txt
 pytest -q                           # roda os testes
 python -m upstream.run              # gera exemplos/saida/relatorio.md
