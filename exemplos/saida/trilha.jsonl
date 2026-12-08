@@ -1,15 +1,15 @@
-{"quando": "2026-12-08T01:39:15", "agente": "triagem", "demanda": "D02", "acao": "agrupada", "motivo": "duplicada de D01", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "triagem", "demanda": "D01", "acao": "pronta", "motivo": "critérios de entrada atendidos", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "triagem", "demanda": "D03", "acao": "pronta", "motivo": "critérios de entrada atendidos", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "triagem", "demanda": "D04", "acao": "obrigatoria", "motivo": "trilha própria, fora do ranking de retorno", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "triagem", "demanda": "D05", "acao": "devolvida", "motivo": "faltam campos", "dados": {"faltando": ["evidencia"]}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "triagem", "demanda": "D06", "acao": "pronta", "motivo": "critérios de entrada atendidos", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "priorizacao", "demanda": "D01", "acao": "posicao 1", "motivo": "pontuação pela política", "dados": {"pontuacao": 21.7}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "priorizacao", "demanda": "D03", "acao": "posicao 2", "motivo": "pontuação pela política", "dados": {"pontuacao": 21.0}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "priorizacao", "demanda": "D06", "acao": "posicao 3", "motivo": "pontuação pela política", "dados": {"pontuacao": 18.3}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "business_case", "demanda": "D01", "acao": "alcada B", "motivo": "Dono do portfólio decide", "dados": {"vpl_base": 988072.24}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "business_case", "demanda": "D01", "acao": "pronto para decisão", "motivo": "todas as premissas críticas com origem", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "business_case", "demanda": "D03", "acao": "alcada A", "motivo": "Segue direto, com registro", "dados": {"vpl_base": 534863.02}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "business_case", "demanda": "D03", "acao": "pronto para decisão", "motivo": "todas as premissas críticas com origem", "dados": {}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "business_case", "demanda": "D06", "acao": "alcada C", "motivo": "Comitê decide, com patrocinador nomeado", "dados": {"vpl_base": 1606539.29}, "politica": "0.3-exemplo"}
-{"quando": "2026-12-08T01:39:15", "agente": "business_case", "demanda": "D06", "acao": "aguardando premissas", "motivo": "premissas críticas sem origem: beneficio_mensal", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "triagem", "demanda": "D02", "acao": "agrupada", "motivo": "duplicada de D01", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "triagem", "demanda": "D01", "acao": "pronta", "motivo": "critérios de entrada atendidos", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "triagem", "demanda": "D03", "acao": "pronta", "motivo": "critérios de entrada atendidos", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "triagem", "demanda": "D04", "acao": "obrigatoria", "motivo": "trilha própria, fora do ranking de retorno", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "triagem", "demanda": "D05", "acao": "devolvida", "motivo": "faltam campos", "dados": {"faltando": ["evidencia"]}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "triagem", "demanda": "D06", "acao": "pronta", "motivo": "critérios de entrada atendidos", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "priorizacao", "demanda": "D01", "acao": "posicao 1", "motivo": "pontuação pela política", "dados": {"pontuacao": 21.7}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "priorizacao", "demanda": "D03", "acao": "posicao 2", "motivo": "pontuação pela política", "dados": {"pontuacao": 21.0}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "priorizacao", "demanda": "D06", "acao": "posicao 3", "motivo": "pontuação pela política", "dados": {"pontuacao": 18.3}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "business_case", "demanda": "D01", "acao": "alcada B", "motivo": "Dono do portfólio decide", "dados": {"vpl_base": 988072.24}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "business_case", "demanda": "D01", "acao": "pronto para decisão", "motivo": "todas as premissas críticas com origem", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "business_case", "demanda": "D03", "acao": "alcada A", "motivo": "Segue direto, com registro", "dados": {"vpl_base": 534863.02}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "business_case", "demanda": "D03", "acao": "pronto para decisão", "motivo": "todas as premissas críticas com origem", "dados": {}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "business_case", "demanda": "D06", "acao": "alcada C", "motivo": "Comitê decide, com patrocinador nomeado", "dados": {"vpl_base": 1606539.29}, "politica": "0.3-exemplo"}
+{"quando": "2026-12-08T01:46:35", "agente": "business_case", "demanda": "D06", "acao": "aguardando premissas", "motivo": "premissas críticas sem origem: beneficio_mensal", "dados": {}, "politica": "0.3-exemplo"}

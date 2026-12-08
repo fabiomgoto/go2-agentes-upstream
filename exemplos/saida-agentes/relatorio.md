@@ -1,7 +1,7 @@
 # Relatório do upstream (política 0.3-exemplo)
 
 ## 1. Triagem
-- Prontas: 
+- Prontas: nenhuma
 - Agrupadas como duplicadas: nenhuma
 - Devolvidas: T01 (falta: evidencia), T02 (falta: objetivos), T03 (falta: problema, evidencia, objetivos)
 - Obrigatórias (trilha própria): nenhuma

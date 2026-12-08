@@ -21,7 +21,7 @@ def executar(demandas_path="exemplos/demandas.yaml", saida="exemplos/saida", pol
     todas = [x for c in cases for x in c["premissas"]]
     prem.salvar_csv(todas, os.path.join(saida, "premissas.csv"))
     L = [f"# Relatório do upstream (política {p['versao']})", "",
-         "## 1. Triagem", f"- Prontas: {', '.join(d['id'] for d in t['prontas'])}",
+         "## 1. Triagem", f"- Prontas: {', '.join(d['id'] for d in t['prontas']) or 'nenhuma'}",
          f"- Agrupadas como duplicadas: {', '.join(f'{a} → {b}' for a,b in t['agrupadas'].items()) or 'nenhuma'}",
          f"- Devolvidas: {', '.join(d['id'] + ' (falta: ' + ', '.join(d['pendencias']) + ')' for d in t['devolvidas']) or 'nenhuma'}",
          f"- Obrigatórias (trilha própria): {', '.join(d['id'] for d in t['obrigatorias']) or 'nenhuma'}", "",
