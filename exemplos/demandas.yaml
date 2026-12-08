@@ -1,0 +1,74 @@
+# Caso fictício: "Banco Exemplo". Dados inventados para demonstração e teste.
+demandas:
+  - id: D01
+    titulo: "Abertura de conta 100% pelo app"
+    problema: "38% dos clientes desistem na etapa de envio de documentos"
+    solicitante: "Varejo Digital"
+    evidencia: "Funil do app, últimos 3 meses"
+    objetivos: {OE1: alta, OE3: alta}
+    valor: alto
+    esforco: medio
+    risco: medio
+    custo: 600000
+    beneficio_mensal: 60000
+    meses_implantacao: 4
+  - id: D02
+    titulo: "Abertura de conta pelo aplicativo sem papel"
+    problema: "Clientes desistem no envio de documentos na abertura"
+    solicitante: "Atendimento"
+    evidencia: "Reclamações no SAC"
+    objetivos: {OE3: alta}
+    valor: alto
+    esforco: medio
+    risco: medio
+    custo: 600000
+    beneficio_mensal: 60000
+    meses_implantacao: 4
+  - id: D03
+    titulo: "Robô para conciliação de boletos"
+    problema: "Conciliação manual consome 4 analistas por mês"
+    solicitante: "Operações"
+    evidencia: "Apontamento de horas da área"
+    objetivos: {OE2: alta}
+    valor: medio
+    esforco: baixo
+    risco: baixo
+    custo: 90000
+    beneficio_mensal: 22000
+    meses_implantacao: 2
+  - id: D04
+    titulo: "Adequação a nova norma de prevenção a fraudes"
+    problema: "Norma do regulador com prazo em 2027"
+    solicitante: "Compliance"
+    evidencia: "Texto da norma"
+    objetivos: {OE2: baixa}
+    obrigatoria: true
+    valor: medio
+    esforco: alto
+    risco: alto
+    custo: 1500000
+    beneficio_mensal: 0
+    meses_implantacao: 8
+  - id: D05
+    titulo: "Novo portal institucional"
+    problema: "Diretoria quer um visual mais moderno"
+    solicitante: "Marketing"
+    objetivos: {OE3: baixa}
+    valor: baixo
+    esforco: alto
+    risco: baixo
+    custo: 800000
+    beneficio_mensal: 5000
+    meses_implantacao: 6
+  - id: D06
+    titulo: "Oferta de crédito pré-aprovado no app"
+    problema: "Clientes elegíveis não veem a oferta no momento de uso"
+    solicitante: "Crédito"
+    evidencia: "Base de elegíveis e taxa de conversão atual"
+    objetivos: {OE1: alta, OE3: media}
+    valor: alto
+    esforco: medio
+    risco: alto
+    custo: 1200000
+    beneficio_mensal: 110000
+    meses_implantacao: 5

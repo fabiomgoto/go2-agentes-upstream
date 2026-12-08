@@ -1,9 +1,9 @@
 ---
 name: agente-triagem
-version: 0.1
+version: 0.2
 etapa: 1 de 3 (upstream)
 descricao: Recebe ideias e demandas de várias fontes, agrupa duplicadas, enriquece com dados e verifica os critérios de entrada da política.
-le: [00-politica-de-investimento.md]
+le: [politica/politica.yaml]
 entrega_para: agente-priorizacao
 humano_responsavel: PM/PO ou dono do portfólio
 ---
@@ -14,6 +14,12 @@ humano_responsavel: PM/PO ou dono do portfólio
 Transformar um volume grande e disperso de pedidos em um conjunto limpo de **oportunidades**, cada uma com problema, evidência e solicitante claros.
 
 > Analogia: é a triagem do pronto-socorro. Não trata ninguém; organiza a fila para que cada caso chegue ao lugar certo com a ficha preenchida.
+
+## Skills
+- [ler-politica](../skills/ler-politica/SKILL.md)
+- [criterios-de-entrada](../skills/criterios-de-entrada/SKILL.md)
+- [agrupar-duplicadas](../skills/agrupar-duplicadas/SKILL.md)
+- [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
 
 ## Entradas
 - Pedidos das áreas (formulário, e-mail, backlog).

@@ -1,9 +1,9 @@
 ---
 name: agente-priorizacao
-version: 0.1
+version: 0.2
 etapa: 2 de 3 (upstream)
 descricao: Cruza cada oportunidade com os objetivos estratégicos e critérios da política, estima valor e esforço em faixas e propõe uma ordem com justificativa.
-le: [00-politica-de-investimento.md, saída do agente-triagem]
+le: [politica/politica.yaml, saída do agente-triagem]
 entrega_para: agente-business-case
 humano_responsavel: dono do portfólio
 ---
@@ -14,6 +14,12 @@ humano_responsavel: dono do portfólio
 Propor **o que vale a pena aprofundar primeiro**, com justificativa rastreável, e não pela força de quem pede.
 
 > Analogia: é o navegador do carro. Sugere a rota com base no mapa (a política); quem dirige decide se segue.
+
+## Skills
+- [ler-politica](../skills/ler-politica/SKILL.md)
+- [pontuar-oportunidade](../skills/pontuar-oportunidade/SKILL.md)
+- [teste-de-sensibilidade](../skills/teste-de-sensibilidade/SKILL.md)
+- [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
 
 ## Entradas
 - Oportunidades prontas da triagem.

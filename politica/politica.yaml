@@ -1,0 +1,32 @@
+# Política de investimento em formato legível por máquina (exemplo fictício).
+# Escrita e versionada pelo comitê. Os agentes e scripts só leem.
+versao: "0.2-exemplo"
+aprovada_por: "Comitê de portfólio (fictício)"
+
+objetivos:            # pesos somam 1.0
+  OE1: {nome: "Crescer receita digital", peso: 0.40}
+  OE2: {nome: "Reduzir custo de servir", peso: 0.35}
+  OE3: {nome: "Melhorar experiência do cliente", peso: 0.25}
+
+entrada:              # campos obrigatórios para uma demanda ser analisada
+  campos: [titulo, problema, solicitante, evidencia, objetivos]
+
+retorno:
+  taxa_desconto_anual: 0.12
+  horizonte_meses: 36
+  payback_max_meses: 24     # no cenário base
+  vpl_minimo: 0             # no cenário base
+
+faixas:               # conversão de faixa em número para pontuação
+  valor:   {baixo: 1, medio: 3, alto: 5}
+  esforco: {baixo: 1, medio: 3, alto: 5}
+  aderencia: {nenhuma: 0, baixa: 1, media: 3, alta: 5}
+
+alcadas:              # avaliadas em ordem; a primeira que atender vale
+  A: {custo_max: 150000,  riscos_permitidos: [baixo],        descricao: "Segue direto, com registro"}
+  B: {custo_max: 1000000, riscos_permitidos: [baixo, medio], descricao: "Dono do portfólio decide"}
+  C: {descricao: "Comitê decide, com patrocinador nomeado"}
+
+parada:
+  prazo_primeira_evidencia_meses: 3
+  acao_se_nao_vier: "Reavaliar no comitê; encerrar se a métrica não se mover em mais 3 meses"

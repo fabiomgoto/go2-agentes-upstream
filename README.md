@@ -1,50 +1,62 @@
-# Agentes de IA no upstream · v0.1
+# Agentes de IA no upstream · v0.2
 
-**Do discovery à decisão de investimento.** Três agentes e uma política que preparam a decisão de portfólio, sem tirar a decisão das pessoas.
+[![testes](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml/badge.svg)](https://github.com/fabiomgoto/go2-agentes-upstream/actions/workflows/testes.yml)
+
+**Do discovery à decisão de investimento.** Três agentes e uma política que preparam a decisão de portfólio, sem tirar a decisão das pessoas. Cada regra é uma skill com código e teste automatizado.
 
 > O agente aplica a política. O comitê decide o que exige julgamento.
 > Como no crédito: o motor aplica a política; o comitê a define e julga as exceções.
 
+## Veja funcionando
+
+Seis demandas fictícias do "Banco Exemplo" passam pelo fluxo e geram este [relatório](exemplos/saida/relatorio.md):
+
+- **Triagem:** junta dois pedidos sobre o mesmo problema, devolve um pedido sem evidência e separa a demanda regulatória.
+- **Priorização:** propõe o ranking e mostra que o 1º lugar muda se os pesos variarem 20%. É um empate técnico, e o agente leva a decisão a uma pessoa em vez de escolher.
+- **Business case:** VPL e payback em três cenários, e a alçada de cada decisão (A, B ou C).
+
 ## Fluxo
 
 ```
-Ideias e demandas (discovery, clientes, dados, estratégia)
-        │
-        ▼
-  1. Agente de Triagem ──► 2. Agente de Priorização ──► 3. Agente de Business Case
-        │                                                        │
-        └──────────────── Política de investimento ◄─────────────┘
-                                   │
-                ┌──────────────────┴──────────────────┐
-                ▼                                     ▼
-   Dentro da política e da alçada          Maior valor ou risco
-   segue direto, com auditoria             comitê decide, com patrocinador nomeado
+Demandas ─► 1. Triagem ─► 2. Priorização ─► 3. Business case ─► Alçada A, B ou C
+                 └─────────── Política de investimento ───────────┘
 ```
 
-## Arquivos
+## Estrutura
 
-| Arquivo | Papel |
+| Pasta | Conteúdo |
 |---|---|
-| [00-politica-de-investimento.md](00-politica-de-investimento.md) | Regras escritas e versionadas pelo comitê. Os agentes só aplicam. |
-| [01-agente-triagem.md](01-agente-triagem.md) | Organiza, agrupa e enriquece as demandas. |
-| [02-agente-priorizacao.md](02-agente-priorizacao.md) | Propõe a ordem com justificativa rastreável. |
-| [03-agente-business-case.md](03-agente-business-case.md) | Prepara a decisão com premissas à vista e critério de parada. |
+| [politica/](politica/) | Política em texto e em YAML. Escrita pelo comitê; os agentes só leem. |
+| [agentes/](agentes/) | Os três agentes: missão, limites, quando chamar uma pessoa, como medir. |
+| [skills/](skills/) | 9 skills, cada uma com instruções, código e testes. |
+| [upstream/](upstream/) | Código Python das skills. |
+| [tests/](tests/) | 15 testes automatizados, rodados a cada mudança. |
+| [exemplos/](exemplos/) | Caso fictício de ponta a ponta e o relatório gerado. |
+
+## Rodar na sua máquina
+
+```bash
+pip install -r requirements.txt
+pytest -q                       # roda os testes
+python -m upstream.run          # gera exemplos/saida/relatorio.md
+```
+
+Para usar com os seus dados, edite `politica/politica.yaml` e `exemplos/demandas.yaml`.
 
 ## Princípios
 
 1. **Critério antes do agente:** a política existe antes de o primeiro agente rodar.
-2. **Agente prepara, pessoa decide:** nenhuma aprovação é automática fora da alçada definida.
+2. **Agente prepara, pessoa decide:** nenhuma aprovação fora da alçada definida.
 3. **Nenhum número sem origem:** dado ausente vira premissa a confirmar, com dono.
-4. **Trilha de auditoria:** toda recomendação fica registrada com os dados que a sustentaram.
-5. **Ciclo fechado:** o resultado medido volta para calibrar os agentes e a política.
+4. **Trilha de auditoria:** toda ação registrada com motivo e versão da política.
+5. **Ciclo fechado:** o resultado medido volta para calibrar a política (próxima versão).
 
-## Como usar
+## Próximas versões
 
-São definições em Markdown, independentes de ferramenta. Servem de ponto de partida para configurar agentes em Claude, Copilot, BMAD ou outra plataforma. Preencha a política com os objetivos, alçadas e limites da sua empresa antes de usar.
+- 0.3: modelo de devolutiva e registro de premissas com dono.
+- 0.4: agente de Calibração, que compara o benefício realizado com o previsto.
 
-## Status
-
-Versão inicial para discussão. Sugestões são bem-vindas nas issues.
+Dados fictícios, para demonstração. Sugestões nas issues.
 
 ---
 

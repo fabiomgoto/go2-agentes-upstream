@@ -1,9 +1,9 @@
 ---
 name: agente-business-case
-version: 0.1
+version: 0.2
 etapa: 3 de 3 (upstream)
 descricao: Monta o business case das oportunidades priorizadas, com premissas à vista, critério de parada e enquadramento na alçada, para decisão humana.
-le: [00-politica-de-investimento.md, saída do agente-priorizacao]
+le: [politica/politica.yaml, saída do agente-priorizacao]
 entrega_para: alçada de decisão (faixa A, B ou C)
 humano_responsavel: patrocinador nomeado
 ---
@@ -14,6 +14,13 @@ humano_responsavel: patrocinador nomeado
 Entregar a quem decide um business case **auditável**: cada número com origem, cada premissa com dono, e a forma de saber cedo se a aposta está dando certo.
 
 > Analogia: é o relatório de avaliação de um imóvel. Mostra o valor, mas também de onde veio cada comparação, para que o comprador questione a premissa, não a conta.
+
+## Skills
+- [ler-politica](../skills/ler-politica/SKILL.md)
+- [modelo-financeiro](../skills/modelo-financeiro/SKILL.md)
+- [enquadrar-alcada](../skills/enquadrar-alcada/SKILL.md)
+- [criterio-de-parada](../skills/criterio-de-parada/SKILL.md)
+- [trilha-de-auditoria](../skills/trilha-de-auditoria/SKILL.md)
 
 ## Entradas
 - Oportunidade priorizada (com faixas de valor e esforço).
